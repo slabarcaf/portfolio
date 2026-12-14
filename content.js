@@ -4,6 +4,17 @@
 // Strings starting with "TODO" render with a dashed "draft" outline so gaps are
 // visible in preview. Search this file for TODO before deploying.
 
+// Real photos (assets/photos, resized and stripped of metadata). `pos` is the CSS
+// object-position used when a frame crops the photo.
+const PHOTOS = {
+  agora: { src: "/assets/photos/agora-festival.jpg", alt: "Aerial view of an Agora Medios festival at night, crowd around the stage" },
+  presenting: { src: "/assets/photos/haas-presenting.jpg", alt: "Santiago presenting a consulting project at Berkeley Haas", pos: "28% 55%" },
+  haasSign: { src: "/assets/photos/haas-sign.jpg", alt: "Santiago and a classmate by the Berkeley Haas sign", pos: "50% 62%" },
+  golf: { src: "/assets/photos/golf-2002.jpg", alt: "Santiago as a kid practicing his putting at home, 2002", pos: "50% 15%" },
+  mountainBike: { src: "/assets/photos/mountain-bike.jpg", alt: "Santiago with his mountain bike on a ridge, green mountains behind", pos: "50% 40%" },
+  horseback: { src: "/assets/photos/horseback.jpg", alt: "Riding horses across a ridge in southern Chile, mountains and a lake behind" },
+};
+
 window.CONTENT = {
   version: "0.1.0",
 
@@ -51,8 +62,8 @@ window.CONTENT = {
     line3: ["Now I build the ", { w: "AI tools", tip: "Like Sydney, an assistant that lives in Telegram. Real people use it every day." }, " I use every day."],
   },
 
-  // Labels for the photo strip under the intro; placeholders until real photos exist.
-  strip: ["TODO photo: Agora festival", "TODO photo: Golf", "TODO photo: Mexico City", "TODO photo: Xepelin team", "TODO photo: Berkeley", "TODO photo: Mountain bike"],
+  // Photo strip under the intro. Slots still labeled "TODO photo:" are skipped.
+  strip: [PHOTOS.agora, PHOTOS.golf, PHOTOS.haasSign, PHOTOS.mountainBike, PHOTOS.horseback, PHOTOS.presenting],
 
   // The journey: one stop per screen, oldest first. `companies` pull in the matching results
   // (shown under "Open the story"); a lens's `focus` matches the first company id.
@@ -62,7 +73,7 @@ window.CONTENT = {
       org: "Agora Medios", role: "Co-founder & COO",
       metric: "$1M+", label: "annual revenue",
       line: "Started a music-festival company for students with two classmates, and ran it until I graduated.",
-      photo: "TODO photo: Agora crowd or stage",
+      photo: PHOTOS.agora,
     },
     {
       companies: ["btg"], years: "2019", place: "Santiago, Chile",
@@ -76,21 +87,21 @@ window.CONTENT = {
       org: "Grupo Consorcio", role: "Internal Consultant",
       metric: "$800M", label: "a year in new addressable market",
       line: "Designed a mortgage for state-subsidized housing and took it to the board. Then launched Chile's first instant digital mortgage pre-approval.",
-      photo: "TODO photo: Consorcio",
+      photo: null,
     },
     {
       companies: ["xepelin"], years: "2021–2025", place: "Santiago → Mexico City",
       org: "Xepelin", role: "Portfolio Associate → Lead → Partnerships Lead",
       metric: "$84M → $267M", label: "portfolio, while I ran portfolio strategy",
       line: "Found the 15% of clients driving 65% of defaults, built the team that fixed it, and took it to Mexico.",
-      photo: "TODO photo: Mexico City / Xepelin team",
+      photo: null,
     },
     {
       companies: ["sea", "s3", "personal"], years: "2025–2027", place: "Berkeley & San Francisco",
       org: "Haas MBA · Sports & Entertainment Advisors", role: "MBA candidate · Strategy intern",
       metric: "$10M", label: "incremental annual revenue, one arena move",
       line: "Priced a pro team's move into an arena 3× the size and shipped the firm's first AI automation. On the side, I build Sydney.",
-      photo: "TODO photo: Berkeley / arena",
+      photo: PHOTOS.presenting,
     },
   ],
 
@@ -387,9 +398,9 @@ window.CONTENT = {
 
   // Off the clock: photo cards (placeholders until real photos) and the random-facts deck.
   offClock: [
-    { photo: "TODO photo: Golf", caption: "Golf: national overall champion in Chile, 2004 & 2006. Co-president of the Haas Golf Club." },
-    { photo: "TODO photo: Mountain biking", caption: "Raced the national mountain-bike championships. Still ride, and bike to work." },
-    { photo: "TODO photo: Family farm", caption: "Grew up around my family's farm in Chile. Still ride horses when I can." },
+    { photo: PHOTOS.golf, caption: "Golf: national overall champion in Chile, 2004 & 2006. Co-president of the Haas Golf Club." },
+    { photo: PHOTOS.mountainBike, caption: "Raced the national mountain-bike championships. Still ride, and bike to work." },
+    { photo: PHOTOS.horseback, caption: "Grew up around my family's farm in Chile. Still ride horses when I can." },
   ],
   facts: [
     "Robotics team in college: made it to the world championship in St. Louis, then coached the team for two years.",

@@ -8,8 +8,13 @@
   // Wraps text; anything still marked TODO gets a visible dashed outline.
   const t = (s) => (String(s).startsWith("TODO") ? `<span class="todo">${esc(s)}</span>` : esc(s));
   const external = (href) => /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : "";
-  // Photo placeholder: "TODO photo: Golf" renders as a hatched frame captioned "Golf".
-  const photo = (label, cls = "") => `<figure class="ph ${cls}"><figcaption>${esc(String(label).replace(/^TODO photo:\s*/, ""))}</figcaption></figure>`;
+  // Photo slots hold either a real photo ({ src, alt, pos? } or a "/path.jpg" string) or a
+  // "TODO photo: …" label. Slots without a real photo are not rendered at all.
+  const realPhoto = (p) => (p && typeof p === "object" ? (p.src ? p : null) : typeof p === "string" && p.startsWith("/") ? { src: p, alt: "" } : null);
+  const photo = (p, cls = "") => {
+    const ph = realPhoto(p);
+    return ph ? `<figure class="ph has-img ${cls}"><img src="${esc(ph.src)}" alt="${esc(ph.alt || "")}" loading="lazy"${ph.pos ? ` style="object-position:${esc(ph.pos)}"` : ""}></figure>` : "";
+  };
 
   // Lens: an opaque key in the path (/k7q2) picks the version; ?lens=<name> overrides for testing.
   const key = location.pathname.split("/").filter(Boolean)[0];
@@ -45,8 +50,16 @@
   });
 
   // Photo strip (doubled so the loop is seamless)
-  const strip = C.strip.map((s) => photo(s)).join("");
-  $(".strip").innerHTML = strip + strip;
+  // Repeat short sets so one copy is wider than the screen, then double it for the loop.
+  const stripPhotos = C.strip.filter(realPhoto);
+  if (stripPhotos.length) {
+    let set = stripPhotos;
+    while (set.length < 8) set = set.concat(stripPhotos);
+    const strip = set.map((s) => photo(s)).join("");
+    $(".strip").innerHTML = strip + strip;
+  } else {
+    $(".strip-wrap").hidden = true;
+  }
 
   // Journey: one screen per stop; "Open the story" lists that stop's results.
   const companyById = Object.fromEntries(C.companies.map((c) => [c.id, c]));
@@ -60,7 +73,7 @@
     const own = C.results.filter((r) => s.companies.includes(r.company));
     const focus = lens.focus && s.companies[0] === lens.focus;
     return `
-      <article class="stop reveal${focus ? " focus" : ""}${s.metric ? "" : " small"}" id="stop-${s.companies[0]}">
+      <article class="stop reveal${focus ? " focus" : ""}${s.metric ? "" : " small"}${realPhoto(s.photo) ? "" : " no-photo"}" id="stop-${s.companies[0]}">
         <div class="stop-meta"><span class="stop-years">${esc(s.years)}</span><span>${esc(s.place)}</span></div>
         <div class="stop-body">
           <p class="stop-org">${esc(s.org)} <span>· ${esc(s.role)}</span></p>
@@ -68,7 +81,7 @@
           <p class="stop-line">${t(s.line)}</p>
           ${own.length ? `<details class="stop-more"${focus ? " open" : ""}><summary>Open the story <span>(${own.length})</span></summary><ul class="results">${own.map(resultLine).join("")}</ul></details>` : ""}
         </div>
-        ${s.photo ? photo(s.photo, "stop-photo") : ""}
+        ${photo(s.photo, "stop-photo")}
       </article>`;
   }).join("");
 
@@ -111,7 +124,7 @@
   }
 
   // Off the clock
-  $(".off-grid").innerHTML = C.offClock.map((o) => `<div class="off-card reveal">${photo(o.photo)}<p>${t(o.caption)}</p></div>`).join("");
+  $(".off-grid").innerHTML = C.offClock.map((o) => `<div class="off-card reveal${realPhoto(o.photo) ? "" : " no-photo"}">${photo(o.photo)}<p>${t(o.caption)}</p></div>`).join("");
 
   // Random facts: a shuffled deck, dealt one at a time.
   const order = C.facts.map((_, i) => i).sort(() => Math.random() - 0.5);
