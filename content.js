@@ -26,7 +26,7 @@ window.CONTENT = {
   // lens names never show up in links. "/" (or an unknown key) is the default version.
   // To rotate a link, change its key here; vercel.json already sends any one-segment path
   // to index.html.
-  lensKeys: { k7q2: "ops", m3xd: "strategy", f9tw: "founder" },
+  lensKeys: { k7q2: "ops", m3xd: "strategy", f9tw: "founder", d4ph: "deployment" },
 
   // Lenses change the eyebrow, the second bio line, which journey stop starts open, and the
   // order of the "all the numbers" table (theme ids). Bio parts: plain strings, or { w, tip }
@@ -34,7 +34,7 @@ window.CONTENT = {
   lenses: {
     default: {
       eyebrow: "Santiago → Mexico City → Berkeley",
-      line2: ["Ran a ", { w: "festival company", tip: "Agora Medios: music festivals for students across Chile. Co-founded with two classmates; $1M+ a year in revenue." }, " in college, then helped take a fintech's portfolio from ", { w: "$84M to $267M", tip: "Xepelin, 2021–2025. Built the portfolio team and expanded it from Chile into Mexico." }, "."],
+      line2: ["Ran a ", { w: "festival company", tip: "Agora Medios: music festivals for students across Chile. Co-founded with two classmates; ~$1M a year in revenue and 80%+ of its segment." }, " in college, then helped take a fintech's portfolio from ", { w: "$84M to $267M", tip: "Xepelin, 2021–2025. Built the portfolio team and expanded it from Chile into Mexico." }, "."],
       focus: null,
       order: null,
     },
@@ -46,20 +46,26 @@ window.CONTENT = {
     },
     strategy: {
       eyebrow: "Strategy · Berkeley Haas MBA ’27",
-      line2: ["Found ", { w: "$10M a year", tip: "Sports & Entertainment Advisors: pricing and inventory for a client moving into an arena 3× the size." }, " in an arena move and an ", { w: "$800M market", tip: "Grupo Consorcio: a mortgage product for state-subsidized housing, presented to the board." }, " for a bank."],
+      line2: ["Sized ", { w: "$10M a year", tip: "Sports & Entertainment Advisors: incremental revenue potential from pricing and inventory for a client moving into an arena 3× the size." }, " in an arena move and an ", { w: "$800M market", tip: "Grupo Consorcio: a mortgage product for state-subsidized housing, presented to the board." }, " for a bank."],
       focus: "sea",
       order: ["strategy", "data", "product", "ownership", "ai"],
     },
     founder: {
       eyebrow: "Founder, operator, builder",
-      line2: ["Co-founded a ", { w: "$1M+ festival company", tip: "Agora Medios: music festivals for students across Chile, run as COO while in college." }, " in college, then built a fintech's ", { w: "team in Mexico", tip: "Xepelin: built a three-person portfolio team and expanded operations into Mexico." }, "."],
+      line2: ["Co-founded a ", { w: "~$1M festival company", tip: "Agora Medios: music festivals for students across Chile, run as COO while in college. 80%+ of its segment." }, " in college, then built a fintech's ", { w: "team in Mexico", tip: "Xepelin: built a three-person portfolio team and expanded operations into Mexico." }, "."],
       focus: "agora",
       order: ["ownership", "ai", "product", "strategy", "data"],
     },
+    deployment: {
+      eyebrow: "Strategy & AI deployment · Berkeley Haas MBA ’27",
+      line2: ["Turned a fintech's partnerships into ", { w: "4× monthly users", tip: "Xepelin: API integrations and a self-serve partner portal; net revenue $500K → $1.25M." }, ", then moved into ", { w: "AI agents people can trust", tip: "Sydney: every action is checked against what actually happened before the agent says “done”. Controls, not reminders." }, "."],
+      focus: "sea",
+      order: ["ai", "product", "ownership", "data", "strategy"],
+    },
   },
   bio: {
-    line1: ["From ", { w: "Santiago, Chile", tip: "Universidad de Chile, B.S. Business Administration with Distinction." }, ", now at ", { w: "Berkeley Haas", tip: "MBA ’27 on a merit scholarship. Co-president of the Haas Golf Club." }, "."],
-    line3: ["Now I build the ", { w: "AI tools", tip: "Like Sydney, an assistant that lives in Telegram. Real people use it every day." }, " I use every day."],
+    line1: ["From ", { w: "Santiago, Chile", tip: "Universidad de Chile, B.S. Business Administration with Distinction." }, ", now at ", { w: "Berkeley Haas", tip: "MBA ’27 on a merit scholarship. Co-president of the Haas Golf Club." }, ". ", { w: "Bilingual", tip: "Native Spanish, fluent English. Worked in Chile, Mexico and the US." }, ", built across Chile, Mexico and the US."],
+    line3: ["Now I build the ", { w: "AI tools", tip: "Like Sydney, an assistant that lives in Telegram and files my tasks, calendar and email." }, " I use every day."],
   },
 
   // Photo strip under the intro. Slots still labeled "TODO photo:" are skipped.
@@ -71,7 +77,7 @@ window.CONTENT = {
     {
       companies: ["agora"], years: "2014–2019", place: "Santiago, Chile",
       org: "Agora Medios", role: "Co-founder & COO",
-      metric: "$1M+", label: "annual revenue",
+      metric: "~$1M", label: "annual revenue · 80%+ of its segment",
       line: "Started a music-festival company for students with two classmates, and ran it until I graduated.",
       photo: PHOTOS.agora,
     },
@@ -99,8 +105,8 @@ window.CONTENT = {
     {
       companies: ["sea", "s3", "personal"], years: "2025–2027", place: "Berkeley & San Francisco",
       org: "Haas MBA · Sports & Entertainment Advisors", role: "MBA candidate · Strategy intern",
-      metric: "$10M", label: "incremental annual revenue, one arena move",
-      line: "Priced a pro team's move into an arena 3× the size and shipped the firm's first AI automation. On the side, I build Sydney.",
+      metric: "$10M", label: "a year in revenue potential, one arena move",
+      line: "Sized the revenue in a pro team's move into an arena 3× the size, and shipped the top-ranked automation from the firm's AI roadmap. On the side, I build Sydney.",
       photo: PHOTOS.presenting,
     },
   ],
@@ -128,7 +134,7 @@ window.CONTENT = {
       id: "xepelin",
       name: "Xepelin",
       place: "Santiago, Chile · Mexico City, Mexico",
-      context: "LatAm B2B lending fintech specialized in supply chain finance; $110M Series B backed by Kaszek, DST, PayPal and Avenir.",
+      context: "LatAm B2B lending fintech specialized in supply chain finance; $111M Series B backed by Kaszek, DST, PayPal and Avenir. I joined after its $30M Series A and stayed through the Series B.",
       roles: [
         { title: "Partnerships Lead", period: "2024–2025" },
         { title: "Portfolio Lead", period: "2022–2024" },
@@ -181,9 +187,9 @@ window.CONTENT = {
       metric: "$10M",
       headline: "Pricing & inventory strategy for a client's move into a 3×-capacity arena",
       bullets: [
-        "Unlocked ~$10M in incremental annual revenue (~100% growth)",
-        "Sized the sales org needed to capture it",
-        "Designed a new rep commission structure",
+        "Sized ~$10M in incremental annual revenue potential (~100% growth)",
+        "Sized the sales org to capture it: 2× headcount at flat payroll-to-revenue",
+        "Funded it by rebuilding rep commissions around company revenue goals",
       ],
     },
     {
@@ -213,7 +219,7 @@ window.CONTENT = {
       metric: "Team lead",
       headline: "Operations improvement & digital transformation for a 10,000+ home senior community",
       bullets: [
-        "Leading the student consulting team for the community's administrative body",
+        "Led the student consulting team for the community's administrative body",
         "Two processes in scope: assessment collections, and resale/escrow",
       ],
     },
@@ -265,6 +271,7 @@ window.CONTENT = {
       bullets: [
         "Built an invoice-level risk pricing and provisions system",
         "Analyzed payor payment patterns to deprioritize the riskiest clients",
+        "Kept 90+ day delinquency below 1% while the portfolio grew",
         "Improved portfolio health and loss-adjusted unit economics",
       ],
     },
@@ -333,21 +340,21 @@ window.CONTENT = {
     // Agora Medios
     {
       company: "agora", theme: "ownership", role: "Co-founder & COO",
-      metric: "$1M+",
+      metric: "~$1M",
       headline: "Co-founded and ran a student music-festival company",
       bullets: [
         "Festivals for school and university students across Chile",
-        "Reached over $1M in annual revenue — while in college",
+        "Reached ~$1M in annual revenue and 80%+ of its segment — while in college",
       ],
     },
 
     // Independent
     {
       company: "personal", theme: "ai", role: "Builder",
-      metric: "In use daily",
+      metric: "Live",
       headline: "Sydney: a multi-user AI assistant, built and run solo",
       bullets: [
-        "Chat assistant + web app with real users",
+        "Chat assistant + web app, running in production",
         "See “What I build” below for how it works",
       ],
       link: "#projects",
@@ -357,8 +364,8 @@ window.CONTENT = {
   projects: [
     {
       name: "Sydney",
-      kicker: "Personal AI assistant · in daily use since 2026",
-      brief: "An assistant that lives in a Telegram chat. You write to her like you'd tell a person, and she files the task with the date already set. Real users rely on her every day.",
+      kicker: "Personal AI assistant · running since 2026",
+      brief: "An assistant that lives in a Telegram chat. You write to her like you'd tell a person, and she files the task with the date already set.",
       // The chat shown in the phone mock-up.
       chat: [
         { me: true, text: "pay the electricity bill friday" },
@@ -372,7 +379,7 @@ window.CONTENT = {
         { value: "EN / ES", label: "bilingual" },
       ],
       approach: {
-        title: "The hardest problem",
+        title: "How I made an AI agent prove its work before saying “done”",
         steps: [
           { label: "Problem", text: "The assistant sometimes said a task was done when it wasn't. One false “done” and people stop trusting it." },
           { label: "Diagnosis", text: "Stricter instructions to the AI failed three times. Instructions can ask; they can't enforce." },
@@ -383,7 +390,7 @@ window.CONTENT = {
       stack: ["Node.js", "OpenAI GPT-5 mini", "MCP", "Next.js", "TypeScript", "Postgres", "Vercel"],
       links: [
         { label: "Live web app", href: "https://task-dashboard-six-snowy.vercel.app", note: "invite-only" },
-        { label: "Assistant code", href: "https://github.com/slabarcaf/melissa-bot" },
+        { label: "Assistant code", href: "https://github.com/slabarcaf/melissa-bot", note: "repo uses Sydney's first name" },
         { label: "Web app code", href: "https://github.com/slabarcaf/task-dashboard" },
       ],
     },

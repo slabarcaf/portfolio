@@ -10,15 +10,22 @@ Deployment Protection is OFF on purpose: recruiters must open it without a Verce
 - Page flow (redesign 2026-10-28, "draft B: bold dark"): intro (3-line bio with hover/tap tips)
   → photo strip → journey (one stop per screen, `journey` in content.js; "Open the story" lists
   that stop's `results`) → "All the numbers" table → What I build → Off the clock + random-facts
-  deck (`facts`) → Contact. Photo placeholders are labels starting `TODO photo:`; they render as
-  hatched frames until real photos replace them.
+  deck (`facts`) → Contact. Photo slots hold `PHOTOS.<name>` ({src, alt, pos}) from
+  `assets/photos/` (resized, metadata stripped); a slot still labeled `TODO photo:` is not rendered.
+  Consorcio, Xepelin and BTG have no photo on purpose.
 - Experience data: `companies` and a flat `results` list (each result has one `theme` and one
-  `company`). Results stick to what is on the CV (Santiago's call, 2026-09-28) — the private
-  career-evidence notes are not a source for new numbers. BTG and Haas S3 are the only extras.
+  `company`). On 2026-12-14 Santiago lifted the old "CV only" rule after a fact-check by his
+  career Project: the site now also uses <1% 90+ day delinquency, Agora's 80%+ share, SEA's 2×
+  headcount at flat payroll-to-revenue, and Xepelin's $30M Series A → $111M Series B. Settled
+  facts: Agora ~$1M (not $1M+), Series B $111M, SEA $10M is *potential*, the SEA automation was
+  "top-ranked" (not "first"), he lived in Mexico City. Don't claim Sydney user counts (fewer than
+  5). No aggressive wording ("lying" etc.). His CV PDF in assets/ may still say "unlocking $10M"
+  and "over $1M" until he updates it.
   `facts` came from his own "25 random things" list (2026-10-28); the partner-related items were
   left out on purpose.
-- Three versions by link, behind opaque keys (`lensKeys` in content.js): `/k7q2` ops/BizOps,
-  `/m3xd` strategy/consulting, `/f9tw` founder/startups; `/` and unknown keys get the default.
+- Four versions by link, behind opaque keys (`lensKeys` in content.js): `/k7q2` ops/BizOps,
+  `/m3xd` strategy/consulting, `/f9tw` founder/startups, `/d4ph` AI deployment (added 2026-12-14;
+  agent strategist / FDPM roles at Sierra, Decagon, Cresta); `/` and unknown keys get the default.
   A lens changes the eyebrow, bio line 2, which journey stop opens ("Start here") and the numbers
   table order. `vercel.json` rewrites any one-segment path to index.html, so asset paths in
   index.html must stay root-absolute (`/app.js`). `?lens=<name>` overrides for testing.
