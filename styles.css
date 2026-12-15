@@ -82,8 +82,8 @@ h1 span { display: block; color: var(--accent); }
 @media (min-width: 900px) { .intro-grid { grid-template-columns: 1fr 260px; } }
 .photo { width: 100%; max-width: 260px; height: auto; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.1); border-radius: 6px; }
 @media (max-width: 899px) { .photo { max-width: 160px; order: -1; } }
-.bio { font-size: clamp(20px, 2.5vw, 28px); line-height: 1.35; margin: 0; max-width: 36ch; }
-.bio-line { display: block; }
+.bio { font-size: clamp(20px, 2.5vw, 28px); line-height: 1.35; margin: 0; max-width: 56ch; }
+.bio-line { display: block; text-wrap: pretty; }
 .tip { position: relative; font: inherit; font-weight: 800; color: var(--accent); background: none; border: 0; padding: 0; cursor: help; border-bottom: 2px solid var(--accent); text-align: inherit; }
 .tip-card {
   position: absolute; left: 0; top: calc(100% + 10px); width: min(280px, 80vw); z-index: 20;
