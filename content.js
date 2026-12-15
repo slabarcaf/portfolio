@@ -30,13 +30,13 @@ window.CONTENT = {
   // to index.html.
   lensKeys: { k7q2: "ops", m3xd: "strategy", f9tw: "founder", d4ph: "deployment" },
 
-  // Lenses change the eyebrow, the second bio line, which journey stop starts open, and the
+  // Lenses change the eyebrow, the third bio line (lens.line2), which journey stop starts open, and the
   // order of the "all the numbers" table (theme ids). Bio parts: plain strings, or { w, tip }
   // for a highlighted phrase that shows `tip` on hover/tap.
   lenses: {
     default: {
       eyebrow: "Santiago → Mexico City → Berkeley",
-      line2: ["Ran a ", { w: "festival company", tip: "Agora Medios: music festivals for students across Chile. Co-founded with two classmates; ~$1M a year in revenue and 80%+ of its segment." }, " in college, then helped take a fintech's portfolio from ", { w: "$84M to $267M", tip: "Xepelin, 2021–2025. Built the portfolio team and expanded it from Chile into Mexico." }, "."],
+      line2: ["At a B2B lender, I helped grow the portfolio from ", { w: "$84M to $267M", tip: "Xepelin, 2021–2025. Built the portfolio team and expanded it from Chile into Mexico." }, ", then led Partnerships."],
       focus: null,
       order: null,
     },
@@ -66,8 +66,10 @@ window.CONTENT = {
     },
   },
   bio: {
-    line1: ["From ", { w: "Santiago, Chile", tip: "Universidad de Chile, B.S. Business Administration with Distinction." }, ", now at ", { w: "Berkeley Haas", tip: "MBA ’27 on a merit scholarship. Co-president of the Haas Golf Club." }, ". ", { w: "Bilingual", tip: "Native Spanish, fluent English. Worked in Chile, Mexico and the US." }, ", built across Chile, Mexico and the US."],
-    line3: ["Now I build the ", { w: "AI tools", tip: "Like Sydney, an assistant that lives in Telegram and files my tasks, calendar and email." }, " I use every day."],
+    // The intro is four lines: line1, line2, the lens's own line (lens.line2), then line3.
+    line1: ["Strategy and operations, from ", { w: "Santiago, Chile", tip: "Universidad de Chile, B.S. Business Administration with Distinction." }, ", now at ", { w: "Berkeley Haas", tip: "MBA ’27 on a merit scholarship. Co-president of the Haas Golf Club." }, "."],
+    line2: ["Six years turning analysis into execution in fintech, banking and sports consulting, ", { w: "bilingual", tip: "Native Spanish, fluent English. Worked in Chile, Mexico and the US." }, " across Chile, Mexico and the US."],
+    line3: ["I started with a ", { w: "festival company", tip: "Agora Medios: music festivals for students across Chile. Co-founded with two classmates; ~$1M a year in revenue and 80%+ of its segment." }, " in college. Now I build the ", { w: "AI tools", tip: "Like Sydney, an assistant that lives in Telegram and files my tasks, calendar and email." }, " I run my work on."],
   },
 
   // Photo strip under the intro. Slots still labeled "TODO photo:" are skipped.

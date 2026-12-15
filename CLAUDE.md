@@ -7,7 +7,7 @@ Deployment Protection is OFF on purpose: recruiters must open it without a Verce
 
 - Edit copy only in `content.js`. Strings starting with `TODO` render with a dashed outline;
   grep for `TODO` before deploying.
-- Page flow (redesign 2026-10-28, "draft B: bold dark"): intro (3-line bio with hover/tap tips)
+- Page flow (redesign 2026-10-28, "draft B: bold dark"): intro (4-line bio with hover/tap tips: bio.line1, bio.line2, the lens's line2, bio.line3)
   → photo strip → journey (one stop per screen, `journey` in content.js; "Open the story" lists
   that stop's `results`, or the ids in its `story` list, in that order) → What I build → Off the clock + random-facts
   deck (`facts`) → Contact. Photo slots hold `PHOTOS.<name>` ({src, alt, pos}) from
@@ -31,7 +31,7 @@ Deployment Protection is OFF on purpose: recruiters must open it without a Verce
 - Four versions by link, behind opaque keys (`lensKeys` in content.js): `/k7q2` ops/BizOps,
   `/m3xd` strategy/consulting, `/f9tw` founder/startups, `/d4ph` AI deployment (added 2026-12-14;
   agent strategist / FDPM roles at Sierra, Decagon, Cresta); `/` and unknown keys get the default.
-  A lens changes the eyebrow, bio line 2 and which journey stop opens ("Start here"). `vercel.json` rewrites any one-segment path to index.html, so asset paths in
+  A lens changes the eyebrow, the third bio line (`lens.line2`) and which journey stop opens ("Start here"). `vercel.json` rewrites any one-segment path to index.html, so asset paths in
   index.html must stay root-absolute (`/app.js`). `?lens=<name>` overrides for testing.
 - Positioning: strategy first, "builder" second. Project copy is written for a strategy
   interviewer (problem → diagnosis → fix → result), tech detail lives under "Under the hood".
@@ -46,3 +46,4 @@ Deployment Protection is OFF on purpose: recruiters must open it without a Verce
   It iframes `https://voice-agent-three-sable.vercel.app/demo?embed=1` (repo slabarcaf/voice-agent);
   closing the panel blanks the iframe, which ends the call and frees the mic. The voice agent only
   allows being framed by this site and localhost:4322 (`frame-ancestors` in its vercel.json).
+- Random-fact pop-up (added 2026-12-14): top-right card ~3.5 s after load, "Want a random fact about Santiago?" → Spin cycles through `facts`, slowing down, and lands on one. Dismiss hides it for the visit (sessionStorage "fact-popup"). Code in app.js (factPopup), styles `.fact-pop*`. The deck in Off the clock stays.

@@ -33,7 +33,7 @@
     <h1>${esc(first)}<span>${esc(rest.join(" "))}</span></h1>
     <div class="intro-grid">
       <div>
-        <p class="bio">${bioLine(C.bio.line1)}${bioLine(lens.line2)}${bioLine(C.bio.line3)}</p>
+        <p class="bio">${bioLine(C.bio.line1)}${bioLine(C.bio.line2)}${bioLine(lens.line2)}${bioLine(C.bio.line3)}</p>
         <div class="cta">
           <a class="btn primary" href="#journey">See the journey ↓</a>
           ${C.voice ? `<button type="button" class="btn" data-voice-open><span class="voice-dot" aria-hidden="true">●</span>${esc(C.voice.hero)}</button>` : ""}
@@ -134,6 +134,57 @@
   }
   deckCard.addEventListener("click", deal);
   $(".deck-deal").addEventListener("click", deal);
+
+  // Random-fact pop-up (top right): a "roulette" of facts that slows down and lands on one.
+  // Shows a few seconds after load; dismissing hides it for the rest of the visit.
+  (function factPopup() {
+    let seen = false;
+    try { seen = sessionStorage.getItem("fact-popup") === "closed"; } catch (e) {}
+    if (seen || !C.facts || !C.facts.length) return;
+    const box = document.createElement("div");
+    box.className = "fact-pop";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-label", "Random fact about Santiago");
+    box.hidden = true;
+    box.innerHTML = `
+      <button type="button" class="fact-pop-close" aria-label="Dismiss">✕</button>
+      <p class="fact-pop-q">Want a random fact about Santiago?</p>
+      <p class="fact-pop-text" aria-live="polite" hidden></p>
+      <button type="button" class="fact-pop-spin">Spin</button>`;
+    document.body.append(box);
+    const text = box.querySelector(".fact-pop-text");
+    const spinBtn = box.querySelector(".fact-pop-spin");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let last = -1, spinning = false;
+    const pick = () => { let i; do { i = Math.floor(Math.random() * C.facts.length); } while (C.facts.length > 1 && i === last); return i; };
+    function spin() {
+      if (spinning) return;
+      spinning = true; spinBtn.disabled = true;
+      box.querySelector(".fact-pop-q").hidden = true;
+      text.hidden = false; text.classList.add("rolling");
+      const final = pick();
+      const steps = reduce ? 0 : 18;
+      let n = 0;
+      (function tick() {
+        if (n < steps) {
+          text.textContent = C.facts[pick()];
+          n++;
+          setTimeout(tick, 45 + n * n * 1.4); // starts fast, slows down like a wheel
+        } else {
+          last = final;
+          text.textContent = C.facts[final];
+          text.classList.remove("rolling"); text.classList.remove("landed"); void text.offsetWidth; text.classList.add("landed");
+          spinning = false; spinBtn.disabled = false; spinBtn.textContent = "Spin again";
+        }
+      })();
+    }
+    spinBtn.addEventListener("click", spin);
+    box.querySelector(".fact-pop-close").addEventListener("click", () => {
+      box.hidden = true;
+      try { sessionStorage.setItem("fact-popup", "closed"); } catch (e) {}
+    });
+    setTimeout(() => { box.hidden = false; }, 3500);
+  })();
 
   // Contact
   const a = C.about;
