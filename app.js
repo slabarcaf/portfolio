@@ -13,7 +13,7 @@
   const realPhoto = (p) => (p && typeof p === "object" ? (p.src ? p : null) : typeof p === "string" && p.startsWith("/") ? { src: p, alt: "" } : null);
   const photo = (p, cls = "") => {
     const ph = realPhoto(p);
-    return ph ? `<figure class="ph has-img ${cls}"><img src="${esc(ph.src)}" alt="${esc(ph.alt || "")}" loading="lazy"${ph.pos ? ` style="object-position:${esc(ph.pos)}"` : ""}></figure>` : "";
+    return ph ? `<figure class="ph has-img${ph.logo ? " logo" : ""} ${cls}"><img src="${esc(ph.src)}" alt="${esc(ph.alt || "")}" loading="lazy"${ph.pos ? ` style="object-position:${esc(ph.pos)}"` : ""}></figure>` : "";
   };
 
   // Lens: an opaque key in the path (/k7q2) picks the version; ?lens=<name> overrides for testing.

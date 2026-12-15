@@ -5,13 +5,14 @@
 // visible in preview. Search this file for TODO before deploying.
 
 // Real photos (assets/photos, resized and stripped of metadata). `pos` is the CSS
-// object-position used when a frame crops the photo.
+// object-position used when a frame crops the photo; `logo: true` shows the whole image on white.
 const PHOTOS = {
   agora: { src: "/assets/photos/agora-festival.jpg", alt: "Aerial view of an Agora Medios festival at night, crowd around the stage" },
   presenting: { src: "/assets/photos/haas-presenting.jpg", alt: "Santiago presenting a consulting project at Berkeley Haas", pos: "28% 55%" },
   haasSign: { src: "/assets/photos/haas-sign.jpg", alt: "Santiago by the Berkeley Haas sign", pos: "40% 50%" },
   golf: { src: "/assets/photos/golf-2002.jpg", alt: "Santiago as a kid practicing his putting at home, 2002", pos: "50% 15%" },
   mountainBike: { src: "/assets/photos/mountain-bike.jpg", alt: "Santiago with his mountain bike on a ridge, green mountains behind", pos: "50% 40%" },
+  btgLogo: { src: "/assets/photos/btg-logo.png", alt: "BTG Pactual logo", logo: true },
   horseback: { src: "/assets/photos/horseback.jpg", alt: "Riding horses across a ridge in southern Chile, mountains and a lake behind" },
 };
 
@@ -85,7 +86,7 @@ window.CONTENT = {
       org: "BTG Pactual", role: "Real Estate Intern",
       metric: null, label: null,
       line: "Built the valuation model that set return thresholds for real estate investments.",
-      photo: null,
+      photo: PHOTOS.btgLogo,
     },
     {
       companies: ["consorcio"], years: "2020–2021", place: "Santiago, Chile",
