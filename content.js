@@ -20,7 +20,6 @@ window.CONTENT = {
 
   name: "Santiago Labarca",
   photo: "/assets/photo.jpg",
-  resume: "/assets/Santiago-Labarca-Resume.pdf",
 
   // Each version of the page is reached through an opaque key in the path (/k7q2), so the
   // lens names never show up in links. "/" (or an unknown key) is the default version.

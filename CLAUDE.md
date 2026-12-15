@@ -32,7 +32,9 @@ Deployment Protection is OFF on purpose: recruiters must open it without a Verce
 - Positioning: strategy first, "builder" second. Project copy is written for a strategy
   interviewer (problem → diagnosis → fix → result), tech detail lives under "Under the hood".
 - Dark theme is the default regardless of OS setting; light only via the toggle.
-- The résumé PDF in `assets/` is public once deployed (it includes a phone number).
+- No résumé download on purpose (removed 2026-12-14): Santiago tailors his CV per application
+  and doesn't want one version public. Don't add a PDF back. Old copies still exist in git history
+  and in old Vercel deployment URLs.
 - Local preview: launch config "portfolio" (`npx serve -s`, port 4322; `serve.json` turns off
   clean URLs). `-s` mimics the Vercel rewrite, so `localhost:4322/k7q2` works. Design drafts go
   in `drafts/` (gitignored, never deployed).

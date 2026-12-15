@@ -149,7 +149,6 @@
     <p class="contact-line">Strategy, operations, or something you'd like built: the fastest way to reach me is email.</p>
     <div class="links">
       ${a.links.map((l) => `<a class="btn${l.label === "Email" ? " primary" : ""}" href="${esc(l.href)}"${external(l.href)}>${esc(l.label)}</a>`).join("")}
-      <a class="btn" href="${esc(C.resume)}" download>Résumé (PDF)</a>
       ${C.voice ? `<button type="button" class="btn" data-voice-open><span class="voice-dot" aria-hidden="true">●</span>${esc(C.voice.hero)}</button>` : ""}
     </div>
     <div class="edu">${a.education.map((e) => `<div><b>${t(e.school)}</b><span>${t(e.degree)} · ${t(e.period)}</span></div>`).join("")}</div>`;
