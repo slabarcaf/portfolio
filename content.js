@@ -113,9 +113,9 @@ window.CONTENT = {
       companies: ["sea", "s3", "personal"], years: "2025–2027", place: "Berkeley & San Francisco",
       org: "Berkeley Haas MBA", role: null,
       metric: null, label: null,
-      line: "MBA at Haas. Alongside it: pricing and revenue consulting at Sports & Entertainment Advisors, leading a Social Sector Solutions team for a 10,000-home community, and building Sydney.",
+      line: "MBA at Haas, where I'm a course reader and co-president of the Golf Club. Alongside it: pricing and revenue consulting at Sports & Entertainment Advisors, leading a Social Sector Solutions team for a 10,000-home community, and building Sydney.",
       // "Open the story" order for this stop; the renewal-risk model stays in the numbers table only.
-      story: ["sea-arena", "s3-lead", "sea-ai", "sydney"],
+      story: ["haas-roles", "sea-arena", "s3-lead", "sea-ai", "sydney"],
       photo: [PHOTOS.haasLogo, PHOTOS.presenting],
     },
   ],
@@ -125,6 +125,13 @@ window.CONTENT = {
 
   // Newest first — this is the order of the company view.
   companies: [
+    {
+      id: "haas",
+      name: "Berkeley Haas",
+      place: "Berkeley, US",
+      context: "MBA program, UC Berkeley's Haas School of Business.",
+      roles: [{ title: "MBA candidate · course reader · Golf Club co-president", period: "2025–2027" }],
+    },
     {
       id: "sea",
       name: "Sports & Entertainment Advisors",
@@ -219,6 +226,19 @@ window.CONTENT = {
         "Scored five recurring workflows on frequency, risk and value",
         "Shipped the top-ranked automation for client deliverable production",
         "Embedded it into new-hire onboarding",
+      ],
+    },
+
+    // Haas: roles at school (first item in the Haas stop's story)
+    {
+      id: "haas-roles", company: "haas", theme: "ownership", role: "MBA candidate",
+      metric: "At Haas",
+      headline: "Course reader, S3 team lead, Golf Club co-president",
+      bullets: [
+        "Course reader for Introduction to Finance and Personal Finance Management",
+        "Led a Social Sector Solutions consulting team, coached by McKinsey",
+        "Co-president of the Haas Golf Club",
+        "Fintech Club and Consulting Club; merit scholarship",
       ],
     },
 

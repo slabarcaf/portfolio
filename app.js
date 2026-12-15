@@ -193,10 +193,20 @@
     <h2 id="contact-title">Let's talk</h2>
     <p class="contact-line">Strategy, operations, or something you'd like built: the fastest way to reach me is email.</p>
     <div class="links">
-      ${a.links.map((l) => `<a class="btn${l.label === "Email" ? " primary" : ""}" href="${esc(l.href)}"${external(l.href)}>${esc(l.label)}</a>`).join("")}
+      ${a.links.map((l) => l.href.startsWith("mailto:")
+        ? `<button type="button" class="btn primary email-copy" data-email="${esc(l.href.slice(7))}" title="Click to copy">${esc(l.href.slice(7))}</button>`
+        : `<a class="btn" href="${esc(l.href)}"${external(l.href)}>${esc(l.label)}</a>`).join("")}
       ${C.voice ? `<button type="button" class="btn" data-voice-open><span class="voice-dot" aria-hidden="true">●</span>${esc(C.voice.hero)}</button>` : ""}
     </div>
     <div class="edu">${a.education.map((e) => `<div><b>${t(e.school)}</b><span>${t(e.degree)} · ${t(e.period)}</span></div>`).join("")}</div>`;
+
+  // Email shows the address itself; clicking copies it instead of opening a mail app.
+  document.querySelectorAll(".email-copy").forEach((b) => b.addEventListener("click", async () => {
+    const addr = b.dataset.email;
+    try { await navigator.clipboard.writeText(addr); b.textContent = "Copied ✓"; }
+    catch (_) { const r = document.createRange(); r.selectNodeContents(b); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); return; }
+    setTimeout(() => { b.textContent = addr; }, 1500);
+  }));
 
   $(".footer").innerHTML = `<span>© ${new Date().getFullYear()} ${esc(C.name)}</span><span>v${esc(C.version)} · hand-built, no framework</span>`;
 
