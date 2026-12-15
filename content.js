@@ -13,6 +13,8 @@ const PHOTOS = {
   golf: { src: "/assets/photos/golf-2002.jpg", alt: "Santiago as a kid practicing his putting at home, 2002", pos: "50% 15%" },
   mountainBike: { src: "/assets/photos/mountain-bike.jpg", alt: "Santiago with his mountain bike on a ridge, green mountains behind", pos: "50% 40%" },
   btgLogo: { src: "/assets/photos/btg-logo.png", alt: "BTG Pactual logo", logo: true },
+  haasLogo: { src: "/assets/photos/haas-logo.png", alt: "UC Berkeley Haas logo", logo: true, bg: "#15284b" },
+  xepelinLogo: { src: "/assets/photos/xepelin-logo.png", alt: "Xepelin logo", logo: true, bg: "#f5f9ff" },
   horseback: { src: "/assets/photos/horseback.jpg", alt: "Riding horses across a ridge in southern Chile, mountains and a lake behind" },
 };
 
@@ -85,7 +87,7 @@ window.CONTENT = {
       companies: ["btg"], years: "2019", place: "Santiago, Chile",
       org: "BTG Pactual", role: "Real Estate Intern",
       metric: null, label: null,
-      line: "Built the valuation model that set return thresholds for real estate investments.",
+      line: "Built a valuation model to set return thresholds for real estate investments.",
       photo: PHOTOS.btgLogo,
     },
     {
@@ -98,16 +100,21 @@ window.CONTENT = {
     {
       companies: ["xepelin"], years: "2021–2025", place: "Santiago → Mexico City",
       org: "Xepelin", role: "Portfolio Associate → Lead → Partnerships Lead",
-      metric: "$84M → $267M", label: "portfolio, while I ran portfolio strategy",
-      line: "Found the 15% of clients driving 65% of defaults, built the team that fixed it, and took it to Mexico.",
-      photo: null,
+      metric: "$84M → $267M", label: "portfolio, while I was on the portfolio team",
+      line: [
+        "Two seats at a B2B lender. First in portfolio strategy, owning the health of the loan book as we grew from Chile into Mexico: default models, provisions, and where to grow.",
+        "Then leading Partnerships, taking our lending beyond our own platform through API integrations, brokers and lending-as-a-service.",
+      ],
+      photo: PHOTOS.xepelinLogo,
     },
     {
       companies: ["sea", "s3", "personal"], years: "2025–2027", place: "Berkeley & San Francisco",
-      org: "Haas MBA · Sports & Entertainment Advisors", role: "MBA candidate · Strategy intern",
-      metric: "$10M", label: "a year in revenue potential, one arena move",
-      line: "Sized the revenue in a pro team's move into an arena 3× the size, and shipped the top-ranked automation from the firm's AI roadmap. On the side, I build Sydney.",
-      photo: PHOTOS.presenting,
+      org: "Berkeley Haas MBA", role: null,
+      metric: null, label: null,
+      line: "MBA at Haas. Alongside it: pricing and revenue consulting at Sports & Entertainment Advisors, leading a Social Sector Solutions team for a 10,000-home community, and building Sydney.",
+      // "Open the story" order for this stop; the renewal-risk model stays in the numbers table only.
+      story: ["sea-arena", "s3-lead", "sea-ai", "sydney"],
+      photo: [PHOTOS.haasLogo, PHOTOS.presenting],
     },
   ],
 
@@ -183,7 +190,7 @@ window.CONTENT = {
   results: [
     // Sports & Entertainment Advisors
     {
-      company: "sea", theme: "strategy", role: "Consulting Intern",
+      id: "sea-arena", company: "sea", theme: "strategy", role: "Consulting Intern, Strategy & Business Operations",
       metric: "$10M",
       headline: "Pricing & inventory strategy for a client's move into a 3×-capacity arena",
       bullets: [
@@ -193,7 +200,7 @@ window.CONTENT = {
       ],
     },
     {
-      company: "sea", theme: "data", role: "Consulting Intern",
+      company: "sea", theme: "data", role: "Consulting Intern, Strategy & Business Operations",
       metric: "40% / 60%",
       headline: "Automated renewal-risk model for a full season-ticket base",
       bullets: [
@@ -203,7 +210,7 @@ window.CONTENT = {
       ],
     },
     {
-      company: "sea", theme: "ai", role: "Consulting Intern",
+      id: "sea-ai", company: "sea", theme: "ai", role: "Consulting Intern, Strategy & Business Operations",
       metric: "5 → 1",
       headline: "Built the firm's AI roadmap and shipped the top pick",
       bullets: [
@@ -215,51 +222,12 @@ window.CONTENT = {
 
     // Haas S3
     {
-      company: "s3", theme: "strategy", role: "Consulting Team Lead",
+      id: "s3-lead", company: "s3", theme: "strategy", role: "Consulting Team Lead",
       metric: "Team lead",
       headline: "Operations improvement & digital transformation for a 10,000+ home senior community",
       bullets: [
         "Led the student consulting team for the community's administrative body",
         "Two processes in scope: assessment collections, and resale/escrow",
-      ],
-    },
-
-    // Xepelin — Partnerships
-    {
-      company: "xepelin", stage: "partnerships", theme: "product", role: "Partnerships Lead",
-      metric: "4× MAU",
-      headline: "Turned partnerships into a product-led growth motion",
-      bullets: [
-        "Launched API integrations and a self-serve customer/partner portal",
-        "Standardized onboarding and adoption workflows to remove friction at scale",
-      ],
-    },
-    {
-      company: "xepelin", stage: "partnerships", theme: "product", role: "Partnerships Lead",
-      metric: "+150%",
-      headline: "Net revenue from $500K to $1.25M a year",
-      bullets: [
-        "Built a data-driven engine to diagnose funnel bottlenecks",
-        "Shipped prioritized retention and acquisition fixes; tracked impact through cohort and churn analysis",
-        "Grew customer lifetime value along the way",
-      ],
-    },
-    {
-      company: "xepelin", stage: "partnerships", theme: "product", role: "Partnerships Lead",
-      metric: "−40%",
-      headline: "Time-to-active, with an end-to-end client playbook",
-      bullets: [
-        "Playbook from lead generation through contract close, onboarding and ongoing management",
-        "Raised the self-serve rate and cut operations time by 25%",
-      ],
-    },
-    {
-      company: "xepelin", stage: "partnerships", theme: "ownership", role: "Partnerships Lead",
-      metric: "−30%",
-      headline: "Merged three siloed teams into one 8-person org",
-      bullets: [
-        "Serving banks and SMB finance institutions",
-        "Redesigned workflows, roles and capacity planning; cut overhead 30%",
       ],
     },
 
@@ -286,12 +254,50 @@ window.CONTENT = {
     },
     {
       company: "xepelin", stage: "portfolio", theme: "ownership", role: "Portfolio Lead",
-      metric: "200%+",
+      metric: "3-person team",
       headline: "Built a portfolio team and took it to Mexico",
       bullets: [
         "Built and guided a three-person portfolio strategy team",
         "Expanded operations internationally into Mexico",
         "Portfolio grew from $84M to $267M",
+      ],
+    },
+
+    // Xepelin — Partnerships
+    {
+      company: "xepelin", stage: "partnerships", theme: "product", role: "Partnerships Lead",
+      metric: "4× MAU",
+      headline: "Grew partner usage through API integrations and a self-serve portal",
+      bullets: [
+        "Launched API integrations and a self-serve customer/partner portal",
+        "Standardized onboarding and adoption workflows to remove friction at scale",
+      ],
+    },
+    {
+      company: "xepelin", stage: "partnerships", theme: "product", role: "Partnerships Lead",
+      metric: "+150%",
+      headline: "Net revenue from $500K to $1.25M a year",
+      bullets: [
+        "Built a data-driven engine to diagnose funnel bottlenecks",
+        "Shipped prioritized retention and acquisition fixes; tracked impact through cohort and churn analysis",
+      ],
+    },
+    {
+      company: "xepelin", stage: "partnerships", theme: "product", role: "Partnerships Lead",
+      metric: "−40%",
+      headline: "Time-to-active, with an end-to-end client playbook",
+      bullets: [
+        "Playbook from lead generation through contract close, onboarding and ongoing management",
+        "Raised the self-serve rate and cut operations time by 25%",
+      ],
+    },
+    {
+      company: "xepelin", stage: "partnerships", theme: "ownership", role: "Partnerships Lead",
+      metric: "−30%",
+      headline: "Merged three siloed teams into one 8-person org",
+      bullets: [
+        "Serving banks and SMB finance institutions",
+        "Redesigned workflows, roles and capacity planning; cut overhead 30%",
       ],
     },
 
@@ -350,7 +356,7 @@ window.CONTENT = {
 
     // Independent
     {
-      company: "personal", theme: "ai", role: "Builder",
+      id: "sydney", company: "personal", theme: "ai", role: "Builder",
       metric: "Live",
       headline: "Sydney: a multi-user AI assistant, built and run solo",
       bullets: [

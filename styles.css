@@ -246,3 +246,8 @@ summary::-webkit-details-marker { display: none; }
   .reveal .stop-metric { clip-path: none; transition: none; }
   .off-card.reveal { opacity: 1; transform: none; transition: none; }
 }
+
+.stop-photos { display: grid; gap: 14px; align-content: start; }
+.stop-photos .stop-photo.logo { aspect-ratio: 43/16; }
+.stop-photos .stop-photo.logo img { padding: 6%; }
+.stop-line + .stop-line { margin-top: .6em; }

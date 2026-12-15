@@ -13,7 +13,7 @@
   const realPhoto = (p) => (p && typeof p === "object" ? (p.src ? p : null) : typeof p === "string" && p.startsWith("/") ? { src: p, alt: "" } : null);
   const photo = (p, cls = "") => {
     const ph = realPhoto(p);
-    return ph ? `<figure class="ph has-img${ph.logo ? " logo" : ""} ${cls}"><img src="${esc(ph.src)}" alt="${esc(ph.alt || "")}" loading="lazy"${ph.pos ? ` style="object-position:${esc(ph.pos)}"` : ""}></figure>` : "";
+    return ph ? `<figure class="ph has-img${ph.logo ? " logo" : ""} ${cls}"${ph.bg ? ` style="background:${esc(ph.bg)}"` : ""}><img src="${esc(ph.src)}" alt="${esc(ph.alt || "")}" loading="lazy"${ph.pos ? ` style="object-position:${esc(ph.pos)}"` : ""}></figure>` : "";
   };
 
   // Lens: an opaque key in the path (/k7q2) picks the version; ?lens=<name> overrides for testing.
@@ -37,7 +37,6 @@
         <div class="cta">
           <a class="btn primary" href="#journey">See the journey ↓</a>
           ${C.voice ? `<button type="button" class="btn" data-voice-open><span class="voice-dot" aria-hidden="true">●</span>${esc(C.voice.hero)}</button>` : ""}
-          <a class="btn ghost" href="#numbers">Just the numbers</a>
         </div>
       </div>
       <img class="photo" src="${esc(C.photo)}" alt="Portrait of ${esc(C.name)}" width="260" height="325">
@@ -70,28 +69,23 @@
       ${r.link ? `<a href="${esc(r.link)}">See the project →</a>` : ""}</div>
     </li>`;
   $(".journey").innerHTML = C.journey.map((s) => {
-    const own = C.results.filter((r) => s.companies.includes(r.company));
+    const own = s.story
+      ? s.story.map((id) => C.results.find((r) => r.id === id)).filter(Boolean)
+      : C.results.filter((r) => s.companies.includes(r.company));
+    const photos = [].concat(s.photo || []).filter(realPhoto);
     const focus = lens.focus && s.companies[0] === lens.focus;
     return `
-      <article class="stop reveal${focus ? " focus" : ""}${s.metric ? "" : " small"}${realPhoto(s.photo) ? "" : " no-photo"}" id="stop-${s.companies[0]}">
+      <article class="stop reveal${focus ? " focus" : ""}${s.metric ? "" : " small"}${photos.length ? "" : " no-photo"}" id="stop-${s.companies[0]}">
         <div class="stop-meta"><span class="stop-years">${esc(s.years)}</span><span>${esc(s.place)}</span></div>
         <div class="stop-body">
-          <p class="stop-org">${esc(s.org)} <span>· ${esc(s.role)}</span></p>
+          <p class="stop-org">${esc(s.org)}${s.role ? ` <span>· ${esc(s.role)}</span>` : ""}</p>
           ${s.metric ? `<p class="stop-metric">${t(s.metric)}</p><p class="stop-label">${t(s.label)}</p>` : ""}
-          <p class="stop-line">${t(s.line)}</p>
+          ${[].concat(s.line).map((l) => `<p class="stop-line">${t(l)}</p>`).join("")}
           ${own.length ? `<details class="stop-more"${focus ? " open" : ""}><summary>Open the story <span>(${own.length})</span></summary><ul class="results">${own.map(resultLine).join("")}</ul></details>` : ""}
         </div>
-        ${photo(s.photo, "stop-photo")}
+        ${photos.length > 1 ? `<div class="stop-photos">${photos.map((p) => photo(p, "stop-photo")).join("")}</div>` : photos.map((p) => photo(p, "stop-photo")).join("")}
       </article>`;
   }).join("");
-
-  // All the numbers: every result in one table, ordered by the lens's themes.
-  const rank = (r) => (lens.order ? lens.order.indexOf(r.theme) : 0);
-  const sorted = C.results.map((r, i) => ({ r, i })).sort((a, b) => rank(a.r) - rank(b.r) || a.i - b.i).map((x) => x.r);
-  $(".numbers").innerHTML = `
-    <ul class="num-table">${sorted.map((r) => `
-      <li><b>${t(r.metric)}</b><span class="num-what">${t(r.headline)}</span><span class="num-org">${esc(companyById[r.company].name)}</span></li>`).join("")}
-    </ul>`;
 
   // Projects
   $(".projects").innerHTML = C.projects.map((p) => p.chat ? `
