@@ -13,8 +13,7 @@ Deployment Protection is OFF on purpose: recruiters must open it without a Verce
   deck (`facts`) → Contact. Photo slots hold `PHOTOS.<name>` ({src, alt, pos}) from
   `assets/photos/` (resized, metadata stripped); a slot still labeled `TODO photo:` is not rendered.
   A stop's `photo` can be a list (Haas: logo above the S3 photo); `logo: true` (+ optional `bg`)
-  shows the whole image, uncropped. BTG, Xepelin and Haas show logos; Consorcio has none on
-  purpose. The "All the numbers" table was removed 2026-12-14 at Santiago's request (lens
+  shows the whole image, uncropped. BTG, Xepelin, Haas and Consorcio show logos. The "All the numbers" table was removed 2026-12-14 at Santiago's request (lens
   `order` is now unused).
 - Experience data: `companies` and a flat `results` list (each result has one `theme` and one
   `company`). On 2026-12-14 Santiago lifted the old "CV only" rule after a fact-check by his
@@ -48,4 +47,4 @@ Deployment Protection is OFF on purpose: recruiters must open it without a Verce
   allows being framed by this site and localhost:4322 (`frame-ancestors` in its vercel.json).
 - Random-fact pop-up (added 2026-12-14): top-right card ~3.5 s after load, "Want a random fact about Santiago?" → Spin cycles through `facts`, slowing down, and lands on one. Dismiss hides it for the visit (sessionStorage "fact-popup"). Code in app.js (factPopup), styles `.fact-pop*`. The deck in Off the clock stays.
 - Contact (2026-12-14): the Email button shows the address itself and copies it on click (no mailto). Haas stop: first story item `haas-roles` (course reader, S3 lead, Golf Club co-president, clubs, scholarship), and the stop line mentions reader + Golf Club.
-- Journey order (2026-12-14): newest first, like a CV (Haas → Xepelin → Consorcio → BTG → Agora); section eyebrow "Today — 2014". Santiago wants a Consorcio photo; slot is `photo: null` until he provides the file.
+- Journey order (2026-12-14): newest first, like a CV (Haas → Xepelin → Consorcio → BTG → Agora); section eyebrow "Today — 2014". Consorcio logo added (cropped from ~/Documents/CLAUDE/Webpage/Consorcio.png).

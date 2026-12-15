@@ -14,6 +14,7 @@ const PHOTOS = {
   mountainBike: { src: "/assets/photos/mountain-bike.jpg", alt: "Santiago with his mountain bike on a ridge, green mountains behind", pos: "50% 40%" },
   btgLogo: { src: "/assets/photos/btg-logo.png", alt: "BTG Pactual logo", logo: true },
   haasLogo: { src: "/assets/photos/haas-logo.png", alt: "UC Berkeley Haas logo", logo: true, bg: "#15284b" },
+  consorcioLogo: { src: "/assets/photos/consorcio-logo.png", alt: "Consorcio logo", logo: true },
   xepelinLogo: { src: "/assets/photos/xepelin-logo.png", alt: "Xepelin logo", logo: true, bg: "#f5f9ff" },
   horseback: { src: "/assets/photos/horseback.jpg", alt: "Riding horses across a ridge in southern Chile, mountains and a lake behind" },
 };
@@ -102,7 +103,7 @@ window.CONTENT = {
       org: "Grupo Consorcio", role: "Internal Consultant",
       metric: "$800M", label: "a year in new addressable market",
       line: "Designed a mortgage for state-subsidized housing and took it to the board. Then launched Chile's first instant digital mortgage pre-approval.",
-      photo: null,
+      photo: PHOTOS.consorcioLogo,
     },
     {
       companies: ["btg"], years: "2019", place: "Santiago, Chile",
