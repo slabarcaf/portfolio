@@ -75,29 +75,17 @@ window.CONTENT = {
   // Photo strip under the intro. Slots still labeled "TODO photo:" are skipped.
   strip: [PHOTOS.agora, PHOTOS.golf, PHOTOS.haasSign, PHOTOS.mountainBike, PHOTOS.horseback, PHOTOS.presenting],
 
-  // The journey: one stop per screen, oldest first. `companies` pull in the matching results
+  // The journey: one stop per screen, newest first (like a CV). `companies` pull in the matching results
   // (shown under "Open the story"); a lens's `focus` matches the first company id.
   journey: [
     {
-      companies: ["agora"], years: "2014–2019", place: "Santiago, Chile",
-      org: "Agora Medios", role: "Co-founder & COO",
-      metric: "~$1M", label: "annual revenue · 80%+ of its segment",
-      line: "Started a music-festival company for students with two classmates, and ran it until I graduated.",
-      photo: PHOTOS.agora,
-    },
-    {
-      companies: ["btg"], years: "2019", place: "Santiago, Chile",
-      org: "BTG Pactual", role: "Real Estate Intern",
+      companies: ["sea", "s3", "personal"], years: "2025–2027", place: "Berkeley & San Francisco",
+      org: "Berkeley Haas MBA", role: null,
       metric: null, label: null,
-      line: "Built a valuation model to set return thresholds for real estate investments.",
-      photo: PHOTOS.btgLogo,
-    },
-    {
-      companies: ["consorcio"], years: "2020–2021", place: "Santiago, Chile",
-      org: "Grupo Consorcio", role: "Internal Consultant",
-      metric: "$800M", label: "a year in new addressable market",
-      line: "Designed a mortgage for state-subsidized housing and took it to the board. Then launched Chile's first instant digital mortgage pre-approval.",
-      photo: null,
+      line: "MBA at Haas, where I'm a course reader and co-president of the Golf Club. Alongside it: pricing and revenue consulting at Sports & Entertainment Advisors, leading a Social Sector Solutions team for a 10,000-home community, and building Sydney.",
+      // "Open the story" order for this stop; the renewal-risk model stays in the numbers table only.
+      story: ["haas-roles", "sea-arena", "s3-lead", "sea-ai", "sydney"],
+      photo: [PHOTOS.haasLogo, PHOTOS.presenting],
     },
     {
       companies: ["xepelin"], years: "2021–2025", place: "Santiago → Mexico City",
@@ -110,13 +98,25 @@ window.CONTENT = {
       photo: PHOTOS.xepelinLogo,
     },
     {
-      companies: ["sea", "s3", "personal"], years: "2025–2027", place: "Berkeley & San Francisco",
-      org: "Berkeley Haas MBA", role: null,
+      companies: ["consorcio"], years: "2020–2021", place: "Santiago, Chile",
+      org: "Grupo Consorcio", role: "Internal Consultant",
+      metric: "$800M", label: "a year in new addressable market",
+      line: "Designed a mortgage for state-subsidized housing and took it to the board. Then launched Chile's first instant digital mortgage pre-approval.",
+      photo: null,
+    },
+    {
+      companies: ["btg"], years: "2019", place: "Santiago, Chile",
+      org: "BTG Pactual", role: "Real Estate Intern",
       metric: null, label: null,
-      line: "MBA at Haas, where I'm a course reader and co-president of the Golf Club. Alongside it: pricing and revenue consulting at Sports & Entertainment Advisors, leading a Social Sector Solutions team for a 10,000-home community, and building Sydney.",
-      // "Open the story" order for this stop; the renewal-risk model stays in the numbers table only.
-      story: ["haas-roles", "sea-arena", "s3-lead", "sea-ai", "sydney"],
-      photo: [PHOTOS.haasLogo, PHOTOS.presenting],
+      line: "Built a valuation model to set return thresholds for real estate investments.",
+      photo: PHOTOS.btgLogo,
+    },
+    {
+      companies: ["agora"], years: "2014–2019", place: "Santiago, Chile",
+      org: "Agora Medios", role: "Co-founder & COO",
+      metric: "~$1M", label: "annual revenue · 80%+ of its segment",
+      line: "Started a music-festival company for students with two classmates, and ran it until I graduated.",
+      photo: PHOTOS.agora,
     },
   ],
 
